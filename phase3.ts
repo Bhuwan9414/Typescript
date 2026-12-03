@@ -238,15 +238,53 @@
 
 // generics constraints
 
-function getId<T extends { id: number }>(data: T): number {
-    return data.id
+// function getId<T extends { id: number }>(data: T): number {
+//     return data.id
+// }
+
+// const data = getId({ id: 1, name: "Alex" });
+
+// console.log(data);
+
+
+// getId({ id: 2, title: "Workout" });
+
+// getId({id: 3, name: "Alex" }); // Error: id is missing
+
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    password: string;
+    role: "admin" | "user";
+    createdAt: Date;
 }
 
-const data = getId({ id: 1, name: "Alex" });
 
-console.log(data);
+type loginUser = Partial<User>
+
+const updatedUsers: loginUser= {
+
+    name: "bhuwan suthar"
+
+}
 
 
-getId({ id: 2, title: "Workout" });
+console.log(updatedUsers);
 
-getId({id: 3, name: "Alex" }); // Error: id is missing
+
+type publicUser = Omit<User, "password">;
+
+const newUser = {
+
+      id: 1,
+    name: "bhuwan",
+    email: "sdasdasd",
+    role: "admin",
+    createdAt: Date
+
+}
+
+console.log(newUser);
+
