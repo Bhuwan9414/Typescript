@@ -288,3 +288,23 @@ const newUser = {
 
 console.log(newUser);
 
+type UpdateProfile = Partial<Pick<User, "name" | "email">>;
+
+const updateUser = {
+
+    name: "bhuwi",
+    email: "sutharbhuwan@gmai.com"
+
+}
+
+console.log(updateUser);
+
+type readUser = Readonly<User>;
+
+const readingUser = {
+
+    name: "sfdssf"
+
+}
+
+console.log(readingUser);
